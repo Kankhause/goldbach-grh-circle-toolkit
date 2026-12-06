@@ -54,8 +54,11 @@ product over p dividing l of (1 - 1/p) = phi(l)/l
 sum over d dividing m of mu(d)/d = product over p dividing m of (1 - 1/p)
 ```
 
-are not in Mathlib in product form, and the pair count with its Chinese-remainder
-representative has no counterpart there either.
+are stated here in real-valued form with self-contained proofs. Mathlib has the
+rational form (`Nat.totient_eq_mul_prod_factors`) and the general product identity
+(`IsMultiplicative.prodPrimeFactors_one_sub`), but not these real-valued
+corollaries. The pair count with its Chinese-remainder representative has no
+counterpart there.
 
 ## What is not here
 
