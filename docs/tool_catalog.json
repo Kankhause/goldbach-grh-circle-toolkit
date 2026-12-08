@@ -1271,6 +1271,9 @@
       "summary": "通用奇模 q'→2q' Chebyshev ψ 误差转移、奇偶 Dirichlet 特征正交与对称窗反对称权消没、素数 Dirichlet 多项式 2k 阶矩 ≤ k!(∑|a_p|²)^k、迭代盒核指数衰减及 Ramanujan/GCD 二次尾和与区间计数界",
       "path": "lean/GoldbachCircleToolkit/DirichletMomentParityReductionKit.lean",
       "symbols": [
+        "psiAP_le_of_dvd",
+        "psiAP_error_upper_of_dvd",
+        "psiAP_two_mul_error_upper_of_odd",
         "psiAP_two_mul_error_of_odd",
         "dirichletChar_odd_orthogonality",
         "oddChar_symmetric_window_vanish",
@@ -1280,7 +1283,9 @@
         "gcd_gt_interval_card_le"
       ],
       "references": [
-        "README.md"
+        "README.md",
+        "docs/attribution.d/DirichletMomentParityReductionKit.md",
+        "lean/Examples/DirichletMomentParityReductionKitDemo.lean"
       ],
       "import": "GoldbachCircleToolkit.DirichletMomentParityReductionKit",
       "imports": [
@@ -1317,7 +1322,7 @@
       "id": "LinearProgramPackingDualityKit",
       "kind": "lean",
       "stage": "verify",
-      "summary": "有限维 LP 弱对偶与互补松弛、Farkas 不可行证书、有向图散度守恒与严格分离排除环流、旋转单位正方形投影宽 [1, √2] 及网络最大流最小割弱对偶",
+      "summary": "有限维 LP 弱/强对偶与互补松弛、Fourier-Motzkin 消元与 Farkas 引理、von Neumann 极小极大定理、有向图散度守恒与严格分离排除环流、旋转单位正方形投影宽 [1, √2] 及网络最大流最小割弱对偶",
       "path": "lean/GoldbachCircleToolkit/LinearProgramPackingDualityKit.lean",
       "symbols": [
         "lp_weak_duality_le",
@@ -1327,10 +1332,19 @@
         "axis_aligned_packing_objective_eq",
         "one_le_projWidth",
         "projWidth_le_sqrt_two",
-        "flow_value_le_cut_capacity"
+        "flow_value_le_cut_capacity",
+        "farkas_linear_ineq_fin",
+        "farkas_linear_ineq",
+        "lp_farkas_iff",
+        "lp_strong_duality_threshold",
+        "lp_strong_duality_eq",
+        "lp_eq_primal_strong_duality",
+        "von_neumann_minimax"
       ],
       "references": [
-        "docs/tooling/TOOLKIT_GUIDE.md"
+        "docs/tooling/TOOLKIT_GUIDE.md",
+        "docs/attribution.d/LinearProgramPackingDualityKit.md",
+        "lean/Examples/LinearProgramPackingDualityKitDemo.lean"
       ],
       "import": "GoldbachCircleToolkit.LinearProgramPackingDualityKit",
       "imports": [
