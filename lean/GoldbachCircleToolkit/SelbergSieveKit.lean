@@ -114,8 +114,8 @@ theorem recipAF_isMultiplicative : recipAF.IsMultiplicative := by
     · have hm1 : m = 1 := (Nat.coprime_zero_right m).mp hmn
       subst hm1
       simp [recipAF]
-    · rw [recipAF_apply, ite_eq_right (by positivity : ¬ (m * n = 0)), recipAF_apply, ite_eq_right hm,
-        recipAF_apply, ite_eq_right hn]
+    · rw [recipAF_apply, if_neg (by positivity : ¬ (m * n = 0)), recipAF_apply, if_neg hm,
+        recipAF_apply, if_neg hn]
       push_cast
       exact mul_inv (m : ℝ) (n : ℝ)
 
@@ -132,11 +132,11 @@ noncomputable def stdSieve (N M : ℕ) (hM : Squarefree M) : BoundingSieve where
   nu_mult := recipAF_isMultiplicative
   nu_pos_of_prime := by
     intro p hp hpM
-    rw [recipAF_apply, ite_eq_right hp.ne_zero]
+    rw [recipAF_apply, if_neg hp.ne_zero]
     exact inv_pos.mpr (by exact_mod_cast hp.pos)
   nu_lt_one_of_prime := by
     intro p hp hpM
-    rw [recipAF_apply, ite_eq_right hp.ne_zero]
+    rw [recipAF_apply, if_neg hp.ne_zero]
     rw [inv_lt_one_iff₀]
     right
     exact_mod_cast hp.one_lt
@@ -153,7 +153,7 @@ theorem mainSum_moebius (N M : ℕ) (hM : Squarefree M) :
   rw [← h]
   refine Finset.prod_congr rfl ?_
   intro p hp
-  rw [recipAF_apply, ite_eq_right (Nat.prime_of_mem_primeFactors hp).ne_zero]
+  rw [recipAF_apply, if_neg (Nat.prime_of_mem_primeFactors hp).ne_zero]
 
 
 /-- The number of multiples of d in {0, …, N} is N / d + 1. -/
@@ -347,11 +347,11 @@ noncomputable def stdSieveIcc (a b M : ℕ) (hM : Squarefree M) : BoundingSieve 
   nu_mult := recipAF_isMultiplicative
   nu_pos_of_prime := by
     intro p hp hpM
-    rw [recipAF_apply, ite_eq_right hp.ne_zero]
+    rw [recipAF_apply, if_neg hp.ne_zero]
     exact inv_pos.mpr (by exact_mod_cast hp.pos)
   nu_lt_one_of_prime := by
     intro p hp hpM
-    rw [recipAF_apply, ite_eq_right hp.ne_zero]
+    rw [recipAF_apply, if_neg hp.ne_zero]
     rw [inv_lt_one_iff₀]
     right
     exact_mod_cast hp.one_lt
@@ -385,8 +385,8 @@ theorem recipPowAF_isMultiplicative (k : ℕ) : (recipPowAF k).IsMultiplicative 
       subst hm1
       simp [recipPowAF]
     · have hmn0 : m * n ≠ 0 := Nat.mul_ne_zero hm hn
-      rw [recipPowAF_apply, ite_eq_right hmn0, recipPowAF_apply, ite_eq_right hm,
-        recipPowAF_apply, ite_eq_right hn]
+      rw [recipPowAF_apply, if_neg hmn0, recipPowAF_apply, if_neg hm,
+        recipPowAF_apply, if_neg hn]
       have hω : (m * n).primeFactors.card
           = m.primeFactors.card + n.primeFactors.card := by
         rw [Nat.Coprime.primeFactors_mul hmn,
@@ -414,7 +414,7 @@ noncomputable def stdSieveK (k N M : ℕ) (hk0 : 0 < k) (hM : Squarefree M)
   nu_pos_of_prime := by
     intro p hp hpM
     have hp0 : p ≠ 0 := hp.ne_zero
-    rw [recipPowAF_apply, ite_eq_right hp0]
+    rw [recipPowAF_apply, if_neg hp0]
     have hcard : p.primeFactors.card = 1 := by
       rw [Nat.Prime.primeFactors hp]
       simp
@@ -423,7 +423,7 @@ noncomputable def stdSieveK (k N M : ℕ) (hk0 : 0 < k) (hM : Squarefree M)
   nu_lt_one_of_prime := by
     intro p hp hpM
     have hp0 : p ≠ 0 := hp.ne_zero
-    rw [recipPowAF_apply, ite_eq_right hp0]
+    rw [recipPowAF_apply, if_neg hp0]
     have hcard : p.primeFactors.card = 1 := by
       rw [Nat.Prime.primeFactors hp]
       simp
@@ -444,7 +444,7 @@ theorem mainSum_moebius_K (k N M : ℕ) (hk0 : 0 < k) (hM : Squarefree M)
   refine Finset.prod_congr rfl ?_
   intro p hp
   have hp0 : p ≠ 0 := (Nat.prime_of_mem_primeFactors hp).ne_zero
-  rw [recipPowAF_apply, ite_eq_right hp0]
+  rw [recipPowAF_apply, if_neg hp0]
   have hcard : p.primeFactors.card = 1 := by
     rw [Nat.Prime.primeFactors (Nat.prime_of_mem_primeFactors hp)]
     simp
@@ -538,7 +538,7 @@ theorem rem_abs_le_two_Icc (a b M : ℕ) (hM : Squarefree M) (ha : 1 ≤ a) (hab
   rwa [hBt] at hmain
 
 /-- The main term of the interval sieve is the same Euler product. -/
-theorem mainSum_moebius_Icc (a b M : ℕ) (hM : Squarefree M) (_ha : 1 ≤ a) (_hab : a ≤ b) :
+theorem mainSum_moebius_Icc (a b M : ℕ) (hM : Squarefree M) (ha : 1 ≤ a) (hab : a ≤ b) :
     (stdSieveIcc a b M hM).mainSum (fun d => (ArithmeticFunction.moebius d : ℝ))
       = ∏ p ∈ M.primeFactors, (1 - (p : ℝ)⁻¹) := by
   have h := ArithmeticFunction.IsMultiplicative.prodPrimeFactors_one_sub
@@ -548,7 +548,7 @@ theorem mainSum_moebius_Icc (a b M : ℕ) (hM : Squarefree M) (_ha : 1 ≤ a) (_
   rw [← h]
   refine Finset.prod_congr rfl ?_
   intro p hp
-  rw [recipAF_apply, ite_eq_right (Nat.prime_of_mem_primeFactors hp).ne_zero]
+  rw [recipAF_apply, if_neg (Nat.prime_of_mem_primeFactors hp).ne_zero]
 
 /-- The error term of the interval sieve is at most twice the divisor count. -/
 theorem errSum_le_Icc (a b M : ℕ) (hM : Squarefree M) (ha : 1 ≤ a) (hab : a ≤ b) :
@@ -574,7 +574,7 @@ theorem errSum_le_Icc (a b M : ℕ) (hM : Squarefree M) (ha : 1 ≤ a) (hab : a 
   calc ∑ d ∈ M.divisors, |(ArithmeticFunction.moebius d : ℝ)| * |(stdSieveIcc a b M hM).rem d|
       ≤ ∑ _d ∈ M.divisors, (2 : ℝ) := Finset.sum_le_sum hterm
     _ = 2 * (M.divisors.card : ℝ) := by
-        simp [Finset.sum_const, mul_comm]
+        simp [Finset.sum_const, mul_comm, mul_left_comm]
 
 /-- **Fundamental lemma on an interval**: the number of integers `n ∈ [a, b]`
 coprime to a squarefree `M` is at most the Euler product plus twice the divisor
@@ -625,7 +625,7 @@ noncomputable def stdSieveKIcc (k a b M : ℕ) (hk0 : 0 < k) (hM : Squarefree M)
   nu_pos_of_prime := by
     intro p hp hpM
     have hp0 : p ≠ 0 := hp.ne_zero
-    rw [recipPowAF_apply, ite_eq_right hp0]
+    rw [recipPowAF_apply, if_neg hp0]
     have hcard : p.primeFactors.card = 1 := by
       rw [Nat.Prime.primeFactors hp]
       simp
@@ -634,7 +634,7 @@ noncomputable def stdSieveKIcc (k a b M : ℕ) (hk0 : 0 < k) (hM : Squarefree M)
   nu_lt_one_of_prime := by
     intro p hp hpM
     have hp0 : p ≠ 0 := hp.ne_zero
-    rw [recipPowAF_apply, ite_eq_right hp0]
+    rw [recipPowAF_apply, if_neg hp0]
     have hcard : p.primeFactors.card = 1 := by
       rw [Nat.Prime.primeFactors hp]
       simp
@@ -644,7 +644,7 @@ noncomputable def stdSieveKIcc (k a b M : ℕ) (hk0 : 0 < k) (hM : Squarefree M)
 
 /-- The main term of the `k`-dimensional interval sieve. -/
 theorem mainSum_moebius_KIcc (k a b M : ℕ) (hk0 : 0 < k) (hM : Squarefree M)
-    (hk : ∀ p ∈ M.primeFactors, k < p) (_ha : 1 ≤ a) (_hab : a ≤ b) :
+    (hk : ∀ p ∈ M.primeFactors, k < p) (ha : 1 ≤ a) (hab : a ≤ b) :
     (stdSieveKIcc k a b M hk0 hM hk).mainSum
         (fun d => (ArithmeticFunction.moebius d : ℝ))
       = ∏ p ∈ M.primeFactors, (1 - (k : ℝ) / (p : ℝ)) := by
@@ -656,7 +656,7 @@ theorem mainSum_moebius_KIcc (k a b M : ℕ) (hk0 : 0 < k) (hM : Squarefree M)
   refine Finset.prod_congr rfl ?_
   intro p hp
   have hp0 : p ≠ 0 := (Nat.prime_of_mem_primeFactors hp).ne_zero
-  rw [recipPowAF_apply, ite_eq_right hp0]
+  rw [recipPowAF_apply, if_neg hp0]
   have hcard : p.primeFactors.card = 1 := by
     rw [Nat.Prime.primeFactors (Nat.prime_of_mem_primeFactors hp)]
     simp
@@ -787,18 +787,18 @@ theorem prod_one_sub_inv_eq_totient_div (l : ℕ) (hl : l ≠ 0) :
   field_simp
 
 /-- The Selberg terms of the standard sieve are the reciprocal totients:
-\s.selbergTerms l = 1/φ(l)\. -/
+`s.selbergTerms l = 1/φ(l)`. -/
 theorem selbergTerms_eq_inv_totient (N M : ℕ) (hM : Squarefree M) (l : ℕ) (hl : l ≠ 0) :
     (stdSieve N M hM).selbergTerms l = (Nat.totient l : ℝ)⁻¹ := by
   rw [BoundingSieve.selbergTerms_apply]
   change recipAF l * ∏ p ∈ l.primeFactors, (1 - recipAF p)⁻¹ = (Nat.totient l : ℝ)⁻¹
-  have hnu : recipAF l = (l : ℝ)⁻¹ := by rw [recipAF_apply, ite_eq_right hl]
+  have hnu : recipAF l = (l : ℝ)⁻¹ := by rw [recipAF_apply, if_neg hl]
   have hbase : ∏ p ∈ l.primeFactors, (1 - recipAF p) = (Nat.totient l : ℝ) / (l : ℝ) := by
     rw [← prod_one_sub_inv_eq_totient_div l hl]
     refine Finset.prod_congr rfl ?_
     intro p hp
     have hpp : Nat.Prime p := Nat.prime_of_mem_primeFactors hp
-    rw [recipAF_apply, ite_eq_right hpp.ne_zero]
+    rw [recipAF_apply, if_neg hpp.ne_zero]
   have hprod : ∏ p ∈ l.primeFactors, (1 - recipAF p)⁻¹
       = ((Nat.totient l : ℝ) / (l : ℝ))⁻¹ := by
     rw [Finset.prod_inv_distrib, hbase]
@@ -836,13 +836,13 @@ theorem sum_moebius_div_eq_prod (m : ℕ) (hm : m ≠ 0) :
     intro d hd
     have hd0 : d ≠ 0 :=
       (Nat.pos_of_dvd_of_pos (Nat.mem_divisors.mp hd).1 (Nat.pos_of_ne_zero hm)).ne'
-    rw [recipAF_apply, ite_eq_right hd0]
+    rw [recipAF_apply, if_neg hd0]
     ring
   have hR : ∏ p ∈ m.primeFactors, (1 - recipAF p)
       = ∏ p ∈ m.primeFactors, (1 - (p : ℝ)⁻¹) := by
     refine Finset.prod_congr rfl ?_
     intro p hp
-    rw [recipAF_apply, ite_eq_right (Nat.prime_of_mem_primeFactors hp).ne_zero]
+    rw [recipAF_apply, if_neg (Nat.prime_of_mem_primeFactors hp).ne_zero]
   rw [hL, ← h, hR]
 
 
@@ -1018,7 +1018,7 @@ theorem sum_moebius_divisors_eq_ite (m : ℕ) (hm : m ≠ 0) :
   rcases eq_or_ne m 1 with h1 | h1
   · subst h1
     simp
-  · rw [ite_eq_right h1]
+  · rw [if_neg h1]
     have hne : m.primeFactors.Nonempty := by
       rw [Finset.nonempty_iff_ne_empty]
       intro h
@@ -1105,12 +1105,12 @@ theorem pair_sum_expand (n M : ℕ) (hM : M ≠ 0) :
   intro u hu
   by_cases hdu : d ∣ u
   · by_cases heu : e ∣ (n - u)
-    · rw [ite_eq_left hdu, ite_eq_left heu, ite_eq_left ⟨hdu, heu⟩]
+    · rw [if_pos hdu, if_pos heu, if_pos ⟨hdu, heu⟩]
       ring
-    · rw [ite_eq_left hdu, ite_eq_right heu, ite_eq_right (fun h => heu h.2)]
+    · rw [if_pos hdu, if_neg heu, if_neg (fun h => heu h.2)]
       ring
   · have hne : ¬ (d ∣ u ∧ e ∣ (n - u)) := fun h => hdu h.1
-    rw [ite_eq_right hdu, ite_eq_right hne]
+    rw [if_neg hdu, if_neg hne]
     ring
 
 
@@ -1188,7 +1188,7 @@ theorem card_pair_count_le (n d e : ℕ) (hd : 0 < d) (he : 0 < e) (hcop : d.Cop
 
 /-- The divisors of `p * M` (with `p` prime, `p ∤ M`, `M ≠ 0`) split into the
 divisors of `M` and `p` times the divisors of `M`. -/
-theorem divisors_prime_mul (p M : ℕ) (hp : Nat.Prime p) (_hpm : ¬ p ∣ M) (hM : M ≠ 0) :
+theorem divisors_prime_mul (p M : ℕ) (hp : Nat.Prime p) (hpm : ¬ p ∣ M) (hM : M ≠ 0) :
     (p * M).divisors = M.divisors ∪ M.divisors.image (fun d => p * d) := by
   classical
   have hp0 : p ≠ 0 := hp.ne_zero
@@ -1218,7 +1218,7 @@ theorem divisors_prime_mul (p M : ℕ) (hp : Nat.Prime p) (_hpm : ¬ p ∣ M) (h
 
 
 /-- The two pieces of the divisor decomposition are disjoint. -/
-theorem disjoint_divisors_prime_mul (p M : ℕ) (_hp : Nat.Prime p) (hpm : ¬ p ∣ M) (_hM : M ≠ 0) :
+theorem disjoint_divisors_prime_mul (p M : ℕ) (hp : Nat.Prime p) (hpm : ¬ p ∣ M) (hM : M ≠ 0) :
     Disjoint M.divisors (M.divisors.image (fun d => p * d)) := by
   classical
   refine Finset.disjoint_left.mpr ?_
@@ -1272,7 +1272,7 @@ theorem pair_block_BB (p M : ℕ) (hp : 1 < p) :
   intro d _
   refine Finset.sum_eq_zero ?_
   intro e _
-  rw [ite_eq_right (not_coprime_mul_prime p d e hp)]
+  rw [if_neg (not_coprime_mul_prime p d e hp)]
 
 
 
@@ -1316,10 +1316,10 @@ theorem pair_block_AB (p M : ℕ) (hp : Nat.Prime p) (hpM : ¬ p ∣ M)
 
   by_cases h : d.Coprime e
   · have h2 : d.Coprime (p * e) := (Nat.coprime_mul_iff_right).mpr ⟨hcp_d.symm, h⟩
-    rw [ite_eq_left h2, ite_eq_left h, hf]
+    rw [if_pos h2, if_pos h, hf]
     ring
   · have h2 : ¬ d.Coprime (p * e) := fun hh => h ((Nat.coprime_mul_iff_right.mp hh).2)
-    rw [ite_eq_right h2, ite_eq_right h]
+    rw [if_neg h2, if_neg h]
     ring
 
 /-- The `(p·d, e)` block, by symmetry with the `(d, p·e)` block. -/
@@ -1358,10 +1358,10 @@ theorem pair_block_BA (p M : ℕ) (hp : Nat.Prime p) (hpM : ¬ p ∣ M) (hM0 : M
     moebius_div_mul hp0 hd0 hcp_d
   by_cases h : d.Coprime e
   · have h2 : (p * d).Coprime e := (Nat.coprime_mul_iff_left).mpr ⟨hcp_e, h⟩
-    rw [ite_eq_left h2, ite_eq_left h, hf]
+    rw [if_pos h2, if_pos h, hf]
     ring
   · have h2 : ¬ (p * d).Coprime e := fun hh => h ((Nat.coprime_mul_iff_left.mp hh).2)
-    rw [ite_eq_right h2, ite_eq_right h]
+    rw [if_neg h2, if_neg h]
     ring
 
 /-- Splitting the two-dimensional sum over the divisors of `p * M` into four blocks. -/
